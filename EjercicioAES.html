@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio AES</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js"></script>
+</head>
+<body>
+    <script>
+       let mensajes = [
+        {
+            "method": "AES",
+            "key": "ClaveSecreta123",
+            "en_message": "U2FsdGVkX196K/YEqrmlaawLjkyv2a5PugdGPbiRZCnL5QBkF/qsRhC1eJKMpEILH1RdjbMkriBX8sFiuNksKHgZPlNZE6XkNN62M2Qcxt/E7FzUZdYlfKgXpFsliDsMrKxaeC1z3LibYcbV/OAL5Q=="
+        },
+        {
+            "method": "AES",
+            "key": "ClaveSecreta123",
+            "en_message": "U2FsdGVkX1/xN4srGzoKj9eom3hA92z2xzQxDPWqJcFtbZ4JC57vhknyxyPuKZCNwzcKE4n4gOgC5vz/pKvtS0UdVjDDEmCXuTj1RiXL20E="
+        },
+        {
+            "method": "AES",
+            "key": "ClaveSecreta123",
+            "en_message": "U2FsdGVkX1+Ee/kEdu6rc8cwk0Qru+H25xMARNelfwaPep6HFHLpvdbV+lTph2V0sTwyzWsSL82pSJHBLjUaajqx0ay4xYandtmmGTiMObUyGjaX1gzxewWDe3AwBiMB79LtwP8OLdlY90rk3VUDrqfeYIBm5G339yoa8+bFHjM="
+        },
+        {
+            "method": "AES",
+            "key": "ClaveSecreta123",
+            "en_message": "U2FsdGVkX18G9w0tKAlXM4Ut6r7EvrFWxdAH5d2N8hku0MG/Gxk6j8rDvBJiG8gFax2H+wpN/7jJtY/MePUwTBtmAitffkLA5z8/NDgcJs8x/0jzVe08C6KImXZw2/7HOOkr+E1svsGJdExSTGikWj9mH0l7D7Un8tqv5MIkb3U="
+        },
+        {
+            "method": "AES",
+            "key": "ClaveSecreta123",
+            "en_message": "U2FsdGVkX19OdlHBkKzwQ/Pt/Z+vAk/2ie6lqHW9uTMYMJEHzBW6hIsgdTZnywXE/1ajRDl42JSDA9UWBSLSTOvBCkUgNQNRiZRS9dyIqwg55U7Ty2As+z/I/zrn5IMM8MqICqVT+hot3r8GJvc+lwFSxixjJ5jXnhoc3I30hFQ="
+        }
+        ]
+
+        for(let elemento of mensajes){
+            console.log("Mensaje cifrado: "+elemento.en_message);
+            let elementosha = CryptoJS.SHA256(elemento);
+            console.log("Mensaje cifrado SHA256: "+elementosha);
+            let mensajeDescifrado = CryptoJS.AES.decrypt(elemento.en_message, elemento.key);
+            console.log("Mensaje descifrado: "+mensajeDescifrado.toString(CryptoJS.enc.Utf8));
+        }
+
+    </script>
+</body>
+</html>
