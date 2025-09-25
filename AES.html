@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AES</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js"></script>
+
+</head>
+<body>
+    <script>
+        let mensaje = "Hola, este es un mensaje secreto!";
+        let clave = "mi_clave_secreta";
+
+        //Cifrado con AES
+        let mensajeCifrado = CryptoJS.AES.encrypt(mensaje,clave).toString();
+        let mensajeSHA256 = CryptoJS.SHA256(mensaje); //SOLAMENTE ENCRIPTA
+        let mensajeDescifrado = CryptoJS.AES.decrypt(mensajeCifrado, clave);
+        console.log("Mensaje original: " + mensaje);
+        console.log("Mensaje cifrado con AES: " + mensajeCifrado);
+        console.log("Mensaje cifrado con SHA256: " + mensajeSHA256);
+        console.log("Mensaje descifrado: " + mensajeDescifrado.toString(CryptoJS.enc.Utf8));
+    </script>
+</body>
+</html>
